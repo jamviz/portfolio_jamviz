@@ -1,0 +1,105 @@
+---
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+
+const [primerProyecto, ...restoProyectos] = t.work.projects;
+---
+
+<section id="work" class="work-chapter reveal">
+  <div class="work-bridge" aria-hidden="true">{t.work.kanjiBridge}</div>
+
+  <!-- PROYECTO PRINCIPAL (Destacado en el Overture) -->
+  <article class="work-overture">
+    <!-- COLUMNA IZQUIERDA: Metadatos del proyecto destacado -->
+    <div class="chapter-left">
+      <div>
+        <div class="chapter-tag">{t.work.tag}</div>
+        <div class="chapter-idx">{primerProyecto.idx}</div>
+      </div>
+      <div class="p-kanji-big">{primerProyecto.kanji}</div>
+      <div>
+        <div class="p-client">{primerProyecto.client}</div>
+        <div class="p-role">{primerProyecto.role}</div>
+      </div>
+      <div class="p-stack">
+        {primerProyecto.stack.map((tecnologia) => <span>{tecnologia}</span>)}
+      </div>
+    </div>
+
+    <!-- COLUMNA CENTRAL: Título, descripción e imagen con parallax -->
+    <div class="chapter-center">
+      <h2 class="chapter-title">
+        {t.work.titleA} <em>{t.work.titleEm}</em>
+        <span class="jp">{t.work.titleJp}</span>
+        <span class="count">{t.work.idx}</span>
+      </h2>
+      <h3 class="p-title">
+        {primerProyecto.titleA} <em>{primerProyecto.titleEm}</em>
+        {primerProyecto.titleJp && <span class="jp"> {primerProyecto.titleJp}</span>}
+      </h3>
+      <p class="p-desc">{primerProyecto.desc}</p>
+      <div class="p-img" data-parallax={primerProyecto.parallax}>
+        <div class={`ph ${primerProyecto.phVariant}`} data-label={primerProyecto.phLabel}></div>
+        <div class="p-caption">
+          <span>{primerProyecto.captionA}</span>
+          <span>{primerProyecto.captionB}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: Tags y detalles extra -->
+    <aside class="chapter-right">
+      {primerProyecto.side.map((fila) => (
+        <div class="row"><span class="k">{fila.k}</span><span class="v">{fila.v}</span></div>
+      ))}
+      {primerProyecto.tags.map((etiqueta) => (
+        <span class={`ptag${etiqueta.variant === "vermillion" ? " vermillion" : ""}`}>{etiqueta.label}</span>
+      ))}
+    </aside>
+  </article>
+
+  <!-- RESTO DE PROYECTOS (Iteración sobre el array restoProyectos) -->
+  <div class="projects-rest">
+    {restoProyectos.map((proyecto) => (
+      <article class="project reveal">
+        <div class="p-meta">
+          <div class="idx">{proyecto.idx}</div>
+          <div class="kanji-label">{proyecto.kanji}</div>
+          <div class="client">{proyecto.client}</div>
+          <div class="role">{proyecto.role}</div>
+          <div class="stack">
+            {proyecto.stack.map((tecnologia) => <span>{tecnologia}</span>)}
+          </div>
+        </div>
+        <div class="p-main">
+          <h3 class="p-title">
+            {proyecto.titleA} <em>{proyecto.titleEm}</em>
+            {proyecto.titleJp && <span class="jp"> {proyecto.titleJp}</span>}
+          </h3>
+          <p class="p-desc">{proyecto.desc}</p>
+          <div class="p-img" data-parallax={proyecto.parallax}>
+            <div class={`ph ${proyecto.phVariant}`} data-label={proyecto.phLabel}></div>
+            <div class="p-caption" style={proyecto.phVariant === "" ? "color: var(--ink);" : ""}>
+              <span>{proyecto.captionA}</span>
+              <span>{proyecto.captionB}</span>
+            </div>
+          </div>
+        </div>
+        <aside class="p-side">
+          {proyecto.side.map((fila) => (
+            <div class="row"><span class="k">{fila.k}</span><span class="v">{fila.v}</span></div>
+          ))}
+          {proyecto.tags.map((etiqueta) => (
+            <span class={`ptag${etiqueta.variant === "vermillion" ? " vermillion" : ""}`}>{etiqueta.label}</span>
+          ))}
+        </aside>
+      </article>
+    ))}
+  </div>
+
+  <div class="work-chapter-end" aria-hidden="true"></div>
+</section>

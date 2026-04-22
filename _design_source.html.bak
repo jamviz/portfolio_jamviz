@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Jamir Balcona — Portfolio · Data, IA & Desarrollo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Archivo:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/shared.css"/>
+<style>
+/* ===================== JAMIR BALCONA — PORTFOLIO =====================
+   和紙 Washi palette. Konel-inspired: dense editorial 3-col grid,
+   kanji accents, micro-typography, subtle 3D torus in hero.
+   ==================================================================== */
+
+body { font-size: 13px; }
+
+/* ---------- scroll progress ---------- */
+.progress-bar {
+  position: fixed; top: 0; left: 0; z-index: 60;
+  height: 2px; width: 0%;
+  background: var(--vermillion);
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  padding: 13px 22px;
+  background: rgba(239, 232, 214, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.topbar .left { display: flex; gap: 6px; align-items: center; }
+.topbar .brand-nav {
+  font-family: var(--f-serif);
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  line-height: 1;
+}
+.topbar .brand-nav .dot { color: var(--vermillion); }
+.topbar .sep { color: var(--ink-20); font-size: 14px; }
+.topbar .locale { color: var(--ink-60); font-size: 10px; letter-spacing: 0.1em; }
+.topbar .center { display: flex; gap: 10px; align-items: center; color: var(--ink-60); }
+.topbar .right { justify-self: end; display: flex; gap: 22px; align-items: center; }
+.topbar a { position: relative; transition: color 0.2s; }
+.topbar a:hover { color: var(--vermillion); }
+.topbar a.active { color: var(--vermillion); }
+.topbar a.active::after {
+  content: "";
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 1px; background: var(--vermillion);
+}
+.topbar .dot-pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--vermillion); display: inline-block; animation: pulse 2.4s ease infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ---------- container ---------- */
+.container { padding: 90px 22px 40px; }
+
+/* ---------- HERO ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  min-height: calc(100vh - 90px);
+  position: relative;
+}
+.hero-left { padding-top: 4px; }
+.hero-brand {
+  font-family: var(--f-serif);
+  font-size: 44px;
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.hero-brand .jp-mark {
+  font-family: var(--f-jp);
+  color: var(--vermillion);
+  font-size: 38px;
+  display: block;
+  margin-bottom: 6px;
+}
+.hero-tag {
+  margin-top: 18px;
+  font-family: var(--f-serif);
+  font-size: 15px;
+  line-height: 1.35;
+  max-width: 230px;
+}
+.hero-blurb {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-60);
+  max-width: 220px;
+}
+.hero-cta { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+
+.hero-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  min-height: 520px;
+}
+.hero-title {
+  font-family: var(--f-serif);
+  font-size: clamp(56px, 9vw, 128px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  max-width: 820px;
+  position: relative;
+  z-index: 2;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--vermillion);
+  font-weight: 400;
+}
+.hero-title .kanji {
+  font-family: var(--f-jp);
+  font-style: normal;
+  color: var(--ink);
+}
+.hero-orb {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  opacity: 0.55;
+}
+#hero-canvas {
+  width: 420px;
+  height: 420px;
+  max-width: 80vw;
+  max-height: 60vh;
+}
+
+.hero-sub {
+  margin-top: 28px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-60);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero-sub span { color: var(--vermillion); }
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+  align-items: flex-end;
+  text-align: right;
+}
+.hero-right .kanji-stack {
+  writing-mode: vertical-rl;
+  font-family: var(--f-jp);
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  padding: 4px 0;
+  margin-bottom: 18px;
+}
+.hero-right .meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 10px;
+  width: 100%;
+  text-align: left;
+}
+.hero-right .meta-row .k { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-60); }
+.hero-right .meta-row .v { font-family: var(--f-serif); font-size: 14px; }
+
+/* scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 18px; left: 50%; transform: translateX(-50%);
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-60);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-hint::after {
+  content: ""; width: 1px; height: 40px; background: linear-gradient(to bottom, var(--ink-40), transparent);
+}
+
+/* ---------- SECTION HEADER ---------- */
+.sec-hd {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  align-items: baseline;
+  padding: 60px 0 24px;
+  border-top: 1px solid var(--hairline);
+}
+.sec-hd .tag {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--vermillion);
+}
+.sec-hd .title {
+  font-family: var(--f-serif);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.sec-hd .title .jp { color: var(--ink-40); font-weight: 400; margin-left: 8px; font-size: 28px; }
+.sec-hd .idx {
+  justify-self: end;
+  font-family: var(--f-mono); font-size: 11px; color: var(--ink-40); letter-spacing: 0.1em;
+}
+
+/* ---------- ABOUT ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  padding: 20px 0 70px;
+}
+.about-left { font-family: var(--f-mono); font-size: 11px; color: var(--ink-60); letter-spacing: 0.08em; text-transform: uppercase; }
+.about-body {
+  columns: 2;
+  column-gap: 42px;
+  font-family: var(--f-serif);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.about-body p { margin-bottom: 14px; break-inside: avoid; }
+.about-body .lead::first-letter {
+  font-family: var(--f-serif);
+  font-size: 72px;
+  float: left;
+  line-height: 0.85;
+  padding: 6px 10px 0 0;
+  color: var(--vermillion);
+  font-weight: 500;
+}
+.about-right {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.about-right .stat {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--hairline);
+}
+.about-right .stat .n { font-family: var(--f-serif); font-size: 32px; line-height: 0.9; color: var(--vermillion); }
+.about-right .stat .l { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); align-self: end; }
+
+/* ---------- PROJECTS ---------- */
+.projects { padding-bottom: 40px; }
+.project {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  padding: 50px 0;
+  border-top: 1px solid var(--hairline);
+  position: relative;
+}
+.project:hover .p-img::after { opacity: 0.35; }
+.p-meta { }
+.p-meta .idx { font-family: var(--f-mono); font-size: 11px; color: var(--vermillion); letter-spacing: 0.08em; margin-bottom: 10px; }
+.p-meta .kanji-label {
+  font-family: var(--f-jp); font-size: 28px; line-height: 1; color: var(--ink); margin-bottom: 14px;
+}
+.p-meta .client {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-60); margin-bottom: 6px;
+}
+.p-meta .role { font-family: var(--f-serif); font-size: 15px; line-height: 1.35; color: var(--ink); }
+.p-meta .stack { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 4px; }
+.p-meta .stack span {
+  font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 7px; border: 1px solid var(--hairline); color: var(--ink-60);
+}
+
+.p-main { display: flex; flex-direction: column; gap: 14px; }
+.p-title {
+  font-family: var(--f-serif);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.p-title em { font-style: italic; color: var(--vermillion); font-weight: 400; }
+.p-desc {
+  font-family: var(--f-serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 560px;
+}
+
+.p-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.p-img .ph { position: absolute; inset: 0; }
+.p-img::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: #B8863D;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.p-img .p-caption {
+  position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 2;
+  display: flex; justify-content: space-between;
+  font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--paper);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.p-side {
+  display: flex; flex-direction: column; gap: 12px;
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-60);
+}
+.p-side .row { display: grid; grid-template-columns: 80px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+.p-side .row .k { color: var(--ink-40); }
+.p-side .row .v { color: var(--ink); text-transform: none; letter-spacing: 0.02em; font-family: var(--f-serif); font-size: 13px; }
+
+.p-side .ptag {
+  margin-top: 8px; align-self: flex-start;
+  padding: 6px 10px; border: 1px solid var(--ink); background: var(--paper);
+  color: var(--ink);
+}
+.p-side .ptag.vermillion { border-color: var(--vermillion); color: var(--vermillion); }
+
+/* ---------- EXPERIENCE ---------- */
+.exp {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  padding: 30px 0 70px;
+}
+.exp-left { font-family: var(--f-mono); font-size: 11px; color: var(--ink-60); letter-spacing: 0.08em; text-transform: uppercase; }
+.exp-list { display: flex; flex-direction: column; }
+.exp-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: start;
+}
+.exp-item:first-child { border-top: 1px solid var(--hairline); }
+.exp-item .role { font-family: var(--f-serif); font-size: 22px; line-height: 1.15; }
+.exp-item .role em { font-style: italic; color: var(--vermillion); font-weight: 400; }
+.exp-item .co { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-60); margin-top: 6px; }
+.exp-item .desc { margin-top: 10px; font-family: var(--f-serif); font-size: 14px; line-height: 1.55; color: var(--ink); max-width: 620px; }
+.exp-item .date { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-60); text-align: right; }
+.exp-item .date .y { font-family: var(--f-serif); font-size: 26px; color: var(--ink); display: block; margin-bottom: 2px; letter-spacing: 0; text-transform: none; }
+
+.exp-right { display: flex; flex-direction: column; gap: 14px; }
+.exp-right .card {
+  padding: 16px; border: 1px solid var(--hairline); background: var(--paper-2);
+}
+.exp-right .card .h { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vermillion); margin-bottom: 8px; }
+.exp-right .card .t { font-family: var(--f-serif); font-size: 15px; line-height: 1.35; }
+
+/* ---------- PUBLICATIONS ---------- */
+.pubs {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  padding: 30px 0 70px;
+}
+.pubs-left { font-family: var(--f-mono); font-size: 11px; color: var(--ink-60); letter-spacing: 0.08em; text-transform: uppercase; }
+.pubs-list { display: flex; flex-direction: column; }
+.pub {
+  display: grid;
+  grid-template-columns: 60px 1fr 100px 120px;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: start;
+}
+.pub:first-child { border-top: 1px solid var(--hairline); }
+.pub:hover { background: rgba(217, 58, 43, 0.03); }
+.pub .n { font-family: var(--f-mono); font-size: 11px; color: var(--vermillion); }
+.pub .t { font-family: var(--f-serif); font-size: 16px; line-height: 1.35; }
+.pub .t .sub { display: block; margin-top: 4px; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-60); }
+.pub .venue { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
+.pub .yr { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--ink); text-align: right; }
+.pub .yr .arr { color: var(--vermillion); margin-left: 6px; }
+
+/* ---------- SKILLS ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  padding: 30px 0 70px;
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 32px;
+}
+.skill-col h4 {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--vermillion); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--hairline);
+}
+.skill-col ul { list-style: none; }
+.skill-col li {
+  font-family: var(--f-serif); font-size: 15px; line-height: 1.5;
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--ink-20);
+}
+.skill-col li .lv { font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-40); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.skills-side {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.skills-side .big {
+  font-family: var(--f-jp); font-size: 64px; line-height: 0.9; color: var(--vermillion);
+}
+.skills-side .note { font-family: var(--f-serif); font-size: 14px; line-height: 1.45; color: var(--ink-60); }
+
+/* ---------- BLOG / THOUGHTS ---------- */
+.blog {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  padding: 30px 0 70px;
+}
+.blog-list { display: flex; flex-direction: column; }
+.blog-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+  transition: padding 0.3s ease;
+}
+.blog-item:first-child { border-top: 1px solid var(--hairline); }
+.blog-item:hover { padding-left: 10px; }
+.blog-item:hover .t em { color: var(--vermillion); }
+.blog-item .d { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
+.blog-item .t { font-family: var(--f-serif); font-size: 20px; line-height: 1.25; }
+.blog-item .t em { font-style: italic; font-weight: 400; transition: color 0.3s; }
+.blog-item .cat { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-40); }
+
+/* ---------- CONTACT ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 32px;
+  padding: 50px 0 40px;
+  border-top: 1px solid var(--hairline);
+}
+.contact-big {
+  font-family: var(--f-serif);
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.contact-big em { font-style: italic; color: var(--vermillion); font-weight: 400; }
+.contact-big a { border-bottom: 1px solid var(--ink); }
+.contact-big a:hover { color: var(--vermillion); border-color: var(--vermillion); }
+.contact-info { display: flex; flex-direction: column; gap: 10px; }
+.contact-info .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--hairline); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.contact-info .row .k { color: var(--ink-60); }
+
+/* ---------- FOOTER ---------- */
+footer {
+  padding: 40px 22px 28px;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+footer .right { text-align: right; }
+footer .brand { font-family: var(--f-serif); font-size: 16px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+
+/* ---------- MARQUEE SEPARATOR ---------- */
+.sep-marquee {
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin: 40px 0 0;
+  font-family: var(--f-serif);
+  font-size: 28px;
+  color: var(--ink);
+}
+.sep-marquee em { font-style: italic; color: var(--vermillion); }
+.sep-marquee .jp { font-family: var(--f-jp); color: var(--vermillion); }
+
+/* ---------- STAGGER ---------- */
+.reveal { transition-delay: 0s; }
+.reveal.d1 { transition-delay: 0.08s; }
+.reveal.d2 { transition-delay: 0.16s; }
+.reveal.d3 { transition-delay: 0.24s; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .hero, .sec-hd, .about, .project, .exp, .pubs, .skills, .blog, .contact {
+    grid-template-columns: 1fr;
+  }
+  .about-body { columns: 1; }
+  .pub { grid-template-columns: 40px 1fr; }
+  .pub .venue, .pub .yr { grid-column: 2; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="paper-noise">
+
+<div class="progress-bar" id="progress-bar"></div>
+
+<!-- =================== TOP BAR =================== -->
+<nav class="topbar">
+  <div class="left">
+    <span class="brand-nav">Jamir Balcona<span class="dot">.</span></span>
+    <span class="sep">|</span>
+    <span class="locale">和紙</span>
+  </div>
+  <div class="center">
+    <span class="dot-pulse"></span>
+    <span>Ilo, Moquegua</span>
+    <span style="color: var(--ink-20)">—</span>
+    <span><span data-tokyo-clock>00:00:00</span> JST</span>
+  </div>
+  <div class="right">
+    <a href="#work" class="nav-link">Work</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#thoughts" class="nav-link">Thoughts</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- =================== HERO =================== -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-brand">
+        <span class="jp-mark">和 紙片</span>
+        Jamir<br/>Balcona<span class="vermillion">.</span>
+      </div>
+      <p class="hero-tag">
+        Ingeniero de sistemas. <em style="color: var(--vermillion); font-style: italic;">Data, IA y desarrollo</em> entre los Andes y el código.
+      </p>
+      <p class="hero-blurb">
+        Bachiller con base en análisis de datos, soporte TI y desarrollo de software. Trabajo en la intersección de Python, SQL, IA aplicada y sistemas que resuelven problemas reales.
+      </p>
+      <div class="hero-cta">
+        <a href="#work" class="btn">Ver proyectos <span class="arr">→</span></a>
+        <a href="#contact" class="btn">Contacto <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-orb">
+        <canvas id="hero-canvas"></canvas>
+      </div>
+      <h1 class="hero-title">
+        Construyo <span class="kanji">系統</span><br/>
+        <em>que piensan</em>,<br/>
+        tableros que <em>deciden</em>.
+      </h1>
+      <div class="hero-sub">
+        <span>●</span> Disponible · Abril 2026 &nbsp;·&nbsp; Relocación abierta
+      </div>
+      <div class="scroll-hint">Scroll</div>
+    </div>
+
+    <aside class="hero-right">
+      <div class="kanji-stack">和紙の静けさ</div>
+      <div class="meta-row"><span class="k">Based in</span><span class="v">Ilo, Moquegua · Perú</span></div>
+      <div class="meta-row"><span class="k">Role</span><span class="v">Data · AI · Dev</span></div>
+      <div class="meta-row"><span class="k">Stack</span><span class="v">Python · SQL · Power BI · FastAPI</span></div>
+      <div class="meta-row"><span class="k">Education</span><span class="v">UNAM — Tercio superior</span></div>
+      <div class="meta-row" style="border:none;"><span class="k">Languages</span><span class="v">ES · EN · 日本語 basico</span></div>
+    </aside>
+  </section>
+
+  <!-- =================== MARQUEE SEPARATOR =================== -->
+  <div class="sep-marquee marquee">
+    <div class="marquee-track">
+      <span>Data Analysis</span><span class="jp">·</span>
+      <span>IA Aplicada</span><span class="jp">·</span>
+      <span><em>Machine Learning</em></span><span class="jp">·</span>
+      <span>Power BI</span><span class="jp">·</span>
+      <span>FastAPI</span><span class="jp">·</span>
+      <span>RAG Systems</span><span class="jp">·</span>
+      <span>NASA Space Apps 2024</span><span class="jp">·</span>
+      <span>Scientific Publications</span><span class="jp">·</span>
+      <span>Data Analysis</span><span class="jp">·</span>
+      <span>IA Aplicada</span><span class="jp">·</span>
+      <span><em>Machine Learning</em></span><span class="jp">·</span>
+      <span>Power BI</span><span class="jp">·</span>
+      <span>FastAPI</span><span class="jp">·</span>
+      <span>RAG Systems</span><span class="jp">·</span>
+      <span>NASA Space Apps 2024</span><span class="jp">·</span>
+      <span>Scientific Publications</span><span class="jp">·</span>
+    </div>
+  </div>
+
+  <!-- =================== ABOUT =================== -->
+  <section id="about" class="sec-hd reveal">
+    <div class="tag">01 — About</div>
+    <h2 class="title">Perfil <em style="font-style:italic;color:var(--vermillion);font-weight:400;">profesional</em> <span class="jp">プロフィール</span></h2>
+    <div class="idx">§1 / 7</div>
+  </section>
+  <section class="about reveal">
+    <div class="about-left">
+      <div>Origen</div>
+      <div style="font-family: var(--f-serif); font-size: 22px; color: var(--ink); text-transform: none; letter-spacing: 0; margin: 8px 0 20px;">Moquegua<br/><span style="color: var(--vermillion)">17°39'S</span></div>
+      <div>Enfoque</div>
+      <div class="jp" style="font-family: var(--f-jp); font-size: 36px; color: var(--ink); margin-top: 4px;">実用的</div>
+    </div>
+    <div class="about-body">
+      <p class="lead">Bachiller en Ingeniería de Sistemas e Informática con base sólida en análisis de datos, soporte TI y desarrollo de software. Disfruto encontrando soluciones prácticas a problemas operativos — ya sea automatizando un reporte en Excel/Power BI o implementando modelos de IA.</p>
+      <p>Me caracterizo por aprender rápido y tener iniciativa para proponer mejoras sin perder de vista el trabajo en equipo. Tres publicaciones indexadas en Springer, IEEE e IAF respaldan mi capacidad de investigación profunda y redacción técnica.</p>
+      <p>Busco un entorno donde pueda aportar mis habilidades técnicas en Python y SQL para sumar valor real a la organización. Abierto a <em style="color: var(--vermillion); font-style: italic;">relocación</em> — desde los Andes hacia donde el problema esté.</p>
+    </div>
+    <div class="about-right">
+      <div class="stat"><span class="n">3</span><span class="l">Publicaciones<br/>científicas</span></div>
+      <div class="stat"><span class="n">2</span><span class="l">Prácticas<br/>profesionales</span></div>
+      <div class="stat"><span class="n">01</span><span class="l">1er lugar<br/>NASA Space Apps</span></div>
+      <div class="stat"><span class="n">∞</span><span class="l">Ideas<br/>por ejecutar</span></div>
+    </div>
+  </section>
+
+  <!-- =================== PROJECTS =================== -->
+  <section id="work" class="sec-hd reveal">
+    <div class="tag">02 — Work</div>
+    <h2 class="title">Proyectos <em style="font-style:italic;color:var(--vermillion);font-weight:400;">seleccionados</em> <span class="jp">作品</span></h2>
+    <div class="idx">04 items</div>
+  </section>
+
+  <div class="projects">
+
+    <!-- P01 -->
+    <article class="project reveal">
+      <div class="p-meta">
+        <div class="idx">01 / 04</div>
+        <div class="kanji-label">宇宙</div>
+        <div class="client">NASA Space Apps Challenge</div>
+        <div class="role">App educativa sobre exoplanetas — 1er lugar local, nominada global.</div>
+        <div class="stack">
+          <span>React</span><span>Python</span><span>NASA API</span><span>Three.js</span>
+        </div>
+      </div>
+      <div class="p-main">
+        <h3 class="p-title">Atlas de <em>exoplanetas</em> <span class="jp" style="font-family:var(--f-jp); font-style:normal; color:var(--ink-40); font-weight:400;">系外惑星</span></h3>
+        <p class="p-desc">Plataforma educativa que visualiza datos abiertos de la NASA para explorar exoplanetas descubiertos. Desarrollada en 48 horas con un equipo multidisciplinario bajo presión de tiempo; ganó el primer lugar local y fue nominada a nivel global.</p>
+        <div class="p-img" data-parallax="0.1">
+          <div class="ph ph-sumi" data-label="exoplanet viz / starmap"></div>
+          <div class="p-caption">
+            <span>NASA Space Apps · 2024</span>
+            <span>Team of 5 · 48h</span>
+          </div>
+        </div>
+      </div>
+      <aside class="p-side">
+        <div class="row"><span class="k">Year</span><span class="v">2024</span></div>
+        <div class="row"><span class="k">Role</span><span class="v">Full-stack / Data</span></div>
+        <div class="row"><span class="k">Team</span><span class="v">5 personas</span></div>
+        <div class="row"><span class="k">Result</span><span class="v">1st local, Global nominee</span></div>
+        <span class="ptag vermillion">Live demo →</span>
+        <span class="ptag">Repo →</span>
+      </aside>
+    </article>
+
+    <!-- P02 -->
+    <article class="project reveal">
+      <div class="p-meta">
+        <div class="idx">02 / 04</div>
+        <div class="kanji-label">医療</div>
+        <div class="client">Red de Salud Ilo</div>
+        <div class="role">Sistema web + Power BI para centralizar reportes y decisiones clínicas.</div>
+        <div class="stack">
+          <span>Python</span><span>FastAPI</span><span>SQL</span><span>Power BI</span>
+        </div>
+      </div>
+      <div class="p-main">
+        <h3 class="p-title">Centralizar <em>2k+ filas diarias</em></h3>
+        <p class="p-desc">Sistema web y reportes en Power BI para procesar registros diarios (+2,000 filas) del equipo médico. La información antes dispersa en hojas sueltas quedó integrada en un único flujo, lo que facilitó la toma de decisiones médicas y administrativas.</p>
+        <div class="p-img" data-parallax="0.12">
+          <div class="ph ph-vermillion" data-label="BI dashboard / flow"></div>
+          <div class="p-caption">
+            <span>Red de Salud Ilo · 2023</span>
+            <span>3 meses</span>
+          </div>
+        </div>
+      </div>
+      <aside class="p-side">
+        <div class="row"><span class="k">Year</span><span class="v">2023</span></div>
+        <div class="row"><span class="k">Role</span><span class="v">Data analyst</span></div>
+        <div class="row"><span class="k">Users</span><span class="v">Equipo médico</span></div>
+        <div class="row"><span class="k">Scale</span><span class="v">2k+ filas/día</span></div>
+        <span class="ptag vermillion">Case study →</span>
+      </aside>
+    </article>
+
+    <!-- P03 -->
+    <article class="project reveal">
+      <div class="p-meta">
+        <div class="idx">03 / 04</div>
+        <div class="kanji-label">対話</div>
+        <div class="client">UNAM — Universidad Nacional de Moquegua</div>
+        <div class="role">Chatbot sobre el reglamento de grados y títulos.</div>
+        <div class="stack">
+          <span>Python</span><span>LangChain</span><span>OpenAI</span><span>FastAPI</span>
+        </div>
+      </div>
+      <div class="p-main">
+        <h3 class="p-title">Reglamento <em>hablado</em></h3>
+        <p class="p-desc">Un asistente conversacional entrenado sobre el reglamento de grados y títulos de la UNAM. Estudiantes obtienen respuestas instantáneas sobre plazos, requisitos y procedimientos que antes implicaban horas leyendo PDFs o largas colas en Trámite Documentario.</p>
+        <div class="p-img" data-parallax="0.08">
+          <div class="ph ph-dark" data-label="chatbot ui / conversation"></div>
+          <div class="p-caption">
+            <span>UNAM · 2024</span>
+            <span>Solo</span>
+          </div>
+        </div>
+      </div>
+      <aside class="p-side">
+        <div class="row"><span class="k">Year</span><span class="v">2024</span></div>
+        <div class="row"><span class="k">Role</span><span class="v">Solo dev</span></div>
+        <div class="row"><span class="k">Stack</span><span class="v">LLM + RAG</span></div>
+        <div class="row"><span class="k">Status</span><span class="v">Producción</span></div>
+        <span class="ptag vermillion">Probar →</span>
+      </aside>
+    </article>
+
+    <!-- P04 -->
+    <article class="project reveal">
+      <div class="p-meta">
+        <div class="idx">04 / 04</div>
+        <div class="kanji-label">法</div>
+        <div class="client">Sector Legal / Normativo</div>
+        <div class="role">RAG-GRAPH para verificar vigencia de normativas peruanas.</div>
+        <div class="stack">
+          <span>Python</span><span>Neo4j</span><span>RAG</span><span>LLM</span>
+        </div>
+      </div>
+      <div class="p-main">
+        <h3 class="p-title">Normativa <em>que sabe si sigue viva</em></h3>
+        <p class="p-desc">Sistema de verificación de vigencia de normativas peruanas usando RAG-GRAPH: combina un grafo de conocimiento con recuperación aumentada para detectar qué leyes han sido modificadas, derogadas o siguen vigentes, citando siempre la fuente oficial.</p>
+        <div class="p-img" data-parallax="0.14">
+          <div class="ph" data-label="knowledge graph / nodes"></div>
+          <div class="p-caption" style="color: var(--ink);">
+            <span>Research · 2025</span>
+            <span>Solo</span>
+          </div>
+        </div>
+      </div>
+      <aside class="p-side">
+        <div class="row"><span class="k">Year</span><span class="v">2025</span></div>
+        <div class="row"><span class="k">Role</span><span class="v">Research / Dev</span></div>
+        <div class="row"><span class="k">Arch</span><span class="v">RAG + Graph</span></div>
+        <div class="row"><span class="k">Domain</span><span class="v">LegalTech PE</span></div>
+        <span class="ptag vermillion">Paper →</span>
+        <span class="ptag">Demo →</span>
+      </aside>
+    </article>
+
+  </div>
+
+  <!-- =================== EXPERIENCE =================== -->
+  <section id="experience" class="sec-hd reveal">
+    <div class="tag">03 — Experience</div>
+    <h2 class="title">Experiencia <em style="font-style:italic;color:var(--vermillion);font-weight:400;">profesional</em> <span class="jp">経験</span></h2>
+    <div class="idx">02 roles</div>
+  </section>
+  <section class="exp reveal">
+    <div class="exp-left">
+      Prácticas<br/>profesionales<br/>
+      <span style="font-family: var(--f-jp); font-size: 32px; color: var(--ink); display: block; margin-top: 12px;">実務</span>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div>
+          <div class="role">Practicante de <em>Tecnologías de la Información</em></div>
+          <div class="co">Southern Perú Copper Corporation · Moquegua</div>
+          <div class="desc">Gestión de servicios TI y tickets en JIRA. Limpieza y análisis de datos de mantenimiento (Excel avanzado + SQL). Por iniciativa propia, diseñé tableros en Power BI y flujos en Power Automate que redujeron el tiempo de lectura de indicadores del área.</div>
+        </div>
+        <div class="date"><span class="y">2025</span>3 meses</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="role">Practicante de <em>Análisis de Datos</em></div>
+          <div class="co">Red de Salud Ilo · Moquegua</div>
+          <div class="desc">Implementé un sistema web y reportes en Power BI para procesar registros diarios (+2k filas) que facilitaron la toma de decisiones del equipo médico y administrativo. Trabajé junto a otras áreas para integrar la información en un solo lugar.</div>
+        </div>
+        <div class="date"><span class="y">2023</span>3 meses</div>
+      </div>
+    </div>
+    <div class="exp-right">
+      <div class="card">
+        <div class="h">Educación</div>
+        <div class="t">Ingeniería de Sistemas e Informática — Universidad Nacional de Moquegua<br/><span style="color: var(--ink-60); font-size: 12px;">Egresado · tercio superior · 2020–2025</span></div>
+      </div>
+      <div class="card">
+        <div class="h">Formación intl.</div>
+        <div class="t">Escuela Internacional de Verano en IA — UNSAM/UNAHUR, Argentina<br/><span style="color: var(--ink-60); font-size: 12px;">Becado · Enero 2025</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PUBLICATIONS =================== -->
+  <section id="pubs" class="sec-hd reveal">
+    <div class="tag">04 — Research</div>
+    <h2 class="title">Publicaciones <em style="font-style:italic;color:var(--vermillion);font-weight:400;">científicas</em> <span class="jp">論文</span></h2>
+    <div class="idx">03 papers</div>
+  </section>
+  <section class="pubs reveal">
+    <div class="pubs-left">
+      Conferencias<br/>indexadas<br/>
+      <span style="font-family: var(--f-jp); font-size: 32px; color: var(--vermillion); display: block; margin-top: 12px;">査読</span>
+    </div>
+    <div class="pubs-list">
+      <div class="pub">
+        <div class="n">P.01</div>
+        <div class="t">Aplicación de modelos de lenguaje en tareas de NLP para el español andino
+          <span class="sub">NLP · LLM · Low-resource languages</span>
+        </div>
+        <div class="venue">Springer</div>
+        <div class="yr">2024 <span class="arr">→</span></div>
+      </div>
+      <div class="pub">
+        <div class="n">P.02</div>
+        <div class="t">Inteligencia artificial aplicada a problemas de análisis de datos operativos
+          <span class="sub">Applied AI · Industry data</span>
+        </div>
+        <div class="venue">IEEE</div>
+        <div class="yr">2024 <span class="arr">→</span></div>
+      </div>
+      <div class="pub">
+        <div class="n">P.03</div>
+        <div class="t">Sistemas inteligentes en contextos aeroespaciales y científicos
+          <span class="sub">IA aplicada · Space systems</span>
+        </div>
+        <div class="venue">IAF</div>
+        <div class="yr">2024 <span class="arr">→</span></div>
+      </div>
+    </div>
+    <div></div>
+  </section>
+
+  <!-- =================== SKILLS =================== -->
+  <section id="skills" class="sec-hd reveal">
+    <div class="tag">05 — Stack</div>
+    <h2 class="title">Habilidades <em style="font-style:italic;color:var(--vermillion);font-weight:400;">técnicas</em> <span class="jp">技術</span></h2>
+    <div class="idx">3 áreas</div>
+  </section>
+  <section class="skills reveal">
+    <div class="skills-side">
+      <div class="big">技術</div>
+      <div class="note">Trabajo con herramientas que conectan lo operativo con lo estratégico: análisis, automatización y modelos de IA.</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Data & BI</h4>
+        <ul>
+          <li>Excel (Avanzado / Macros) <span class="lv">●●●●●</span></li>
+          <li>Power BI <span class="lv">●●●●○</span></li>
+          <li>SQL Server <span class="lv">●●●●○</span></li>
+          <li>Limpieza de datos <span class="lv">●●●●●</span></li>
+          <li>Power Automate <span class="lv">●●●○○</span></li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Dev & IA</h4>
+        <ul>
+          <li>Python <span class="lv">●●●●●</span></li>
+          <li>Pandas / Scikit-learn <span class="lv">●●●●○</span></li>
+          <li>FastAPI / Flask <span class="lv">●●●●○</span></li>
+          <li>RAG / LangChain <span class="lv">●●●○○</span></li>
+          <li>Docker / Git <span class="lv">●●●○○</span></li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Proceso</h4>
+        <ul>
+          <li>JIRA <span class="lv">●●●●○</span></li>
+          <li>Scrum / Kanban <span class="lv">●●●●○</span></li>
+          <li>Investigación técnica <span class="lv">●●●●●</span></li>
+          <li>Redacción científica <span class="lv">●●●●○</span></li>
+          <li>Inglés técnico <span class="lv">●●●●○</span></li>
+        </ul>
+      </div>
+    </div>
+    <div></div>
+  </section>
+
+  <!-- =================== THOUGHTS =================== -->
+  <section id="thoughts" class="sec-hd reveal">
+    <div class="tag">06 — Thoughts</div>
+    <h2 class="title">Notas & <em style="font-style:italic;color:var(--vermillion);font-weight:400;">escritura</em> <span class="jp">随筆</span></h2>
+    <div class="idx">4 entries</div>
+  </section>
+  <section class="blog reveal">
+    <div></div>
+    <div class="blog-list">
+      <a class="blog-item" href="#">
+        <span class="d">2025 · 11</span>
+        <span class="t">Por qué los grafos salvan a los <em>LLMs</em> cuando la ley cambia</span>
+        <span class="cat">RAG · Legal</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="d">2025 · 07</span>
+        <span class="t">48 horas con la NASA: lo que aprendí <em>perdiendo el sueño</em></span>
+        <span class="cat">Hackathon</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="d">2024 · 12</span>
+        <span class="t">Excel como gateway drug hacia <em>el pensamiento en datos</em></span>
+        <span class="cat">Data</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="d">2024 · 09</span>
+        <span class="t">Publicar papers siendo un practicante <em>desde Moquegua</em></span>
+        <span class="cat">Research</span>
+      </a>
+    </div>
+    <div></div>
+  </section>
+
+  <!-- =================== CONTACT =================== -->
+  <section id="contact" class="contact reveal">
+    <div>
+      <div class="tag" style="color: var(--vermillion); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;">07 — Contact</div>
+      <div style="font-family: var(--f-jp); font-size: 72px; color: var(--vermillion); margin-top: 20px; line-height: 0.9;">連絡</div>
+    </div>
+    <div>
+      <h2 class="contact-big">
+        ¿Tienes un problema<br/>que merece una <em>solución</em><br/>bien pensada?<br/>
+        <a href="mailto:jamir02viza@gmail.com">Escríbeme.</a>
+      </h2>
+    </div>
+    <div class="contact-info">
+      <div class="row"><span class="k">Email</span><span>jamir02viza@gmail.com</span></div>
+      <div class="row"><span class="k">Phone</span><span>+51 943 769 323</span></div>
+      <div class="row"><span class="k">Location</span><span>Ilo, Moquegua · Perú</span></div>
+      <div class="row"><span class="k">GitHub</span><a href="https://github.com/jamviz" target="_blank">@jamviz →</a></div>
+      <div class="row"><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/jamirbalcona/" target="_blank">@jamirbalcona →</a></div>
+      <div class="row"><span class="k">Disponible</span><span style="color: var(--vermillion)">● Abril 2026</span></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div>
+    <div class="brand">Jamir Balcona<span class="vermillion">.</span></div>
+    © 2026 — Jamir Balcona
+  </div>
+  <div style="text-align:center;">
+    Built with intent · <span style="color: var(--vermillion)">和紙</span>
+  </div>
+  <div class="right">
+    Tokyo <span data-tokyo-clock>00:00:00</span> JST<br/>
+    <a href="https://github.com/jamviz" target="_blank" style="text-underline-offset:3px; text-decoration:underline;">github.com/jamviz</a>
+  </div>
+</footer>
+
+<!-- =================== SCRIPTS =================== -->
+<script src="assets/shared.js"></script>
+<script>
+// ---- Scroll progress bar ----
+(function () {
+  const bar = document.getElementById("progress-bar");
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    bar.style.width = pct + "%";
+  }
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+})();
+
+// ---- Scroll spy: highlight active nav link ----
+(function () {
+  const links = document.querySelectorAll(".nav-link");
+  const sections = Array.from(links)
+    .map(l => document.querySelector(l.getAttribute("href")))
+    .filter(Boolean);
+
+  function onScroll() {
+    let current = null;
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec;
+    });
+    links.forEach(l => {
+      const target = l.getAttribute("href").slice(1);
+      l.classList.toggle("active", current && current.id === target);
+    });
+  }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const canvas = document.getElementById("hero-canvas");
+if (canvas) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const resize = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  };
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+  camera.position.set(0, 0, 5.2);
+
+  // torus knot in wireframe, very subtle
+  const geo = new THREE.TorusKnotGeometry(1.1, 0.32, 180, 28);
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0xB8863D,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.55
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  scene.add(mesh);
+
+  // subtle second ring
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(1.6, 0.003, 8, 120),
+    new THREE.MeshBasicMaterial({ color: 0x152238, transparent: true, opacity: 0.28 })
+  );
+  ring.rotation.x = Math.PI / 2.4;
+  scene.add(ring);
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  let t = 0;
+  function animate() {
+    t += 0.003;
+    mesh.rotation.x = t * 0.6;
+    mesh.rotation.y = t * 0.9;
+    ring.rotation.z = t * 0.4;
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+</script>
+
+</body>
+</html>

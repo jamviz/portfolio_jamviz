@@ -1,0 +1,54 @@
+---
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+
+<section class="hero">
+  <!-- COLUMNA IZQUIERDA: Marca, lema descriptivo (blurb) y botones de acción (CTA) -->
+  <div class="hero-left">
+    <div class="hero-brand">
+      <span class="jp-mark">{t.hero.jpMark}</span>
+      {t.hero.firstName}<br />{t.hero.lastName}<span class="vermillion">.</span>
+    </div>
+    <p class="hero-tag">
+      {t.hero.tag} <em>{t.hero.tagEm}</em> {t.hero.tagRest}
+    </p>
+    <p class="hero-blurb">{t.hero.blurb}</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn">{t.hero.ctaProjects} <span class="arr">→</span></a>
+      <a href="#contact" class="btn">{t.hero.ctaContact} <span class="arr">→</span></a>
+    </div>
+  </div>
+
+  <!-- COLUMNA CENTRAL: Título principal (Lema del Hero) y Render 3D -->
+  <div class="hero-center">
+    <!-- Contenedor del Render 3D: La lógica de Three.js está en src/scripts/portfolio.ts -->
+    <div class="hero-orb">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+    <h1 class="hero-title">
+      {t.hero.title1} <span class="kanji">{t.hero.titleKanji}</span><br />
+      <em>{t.hero.title2}</em>{t.hero.title3}<br />
+      <em>{t.hero.title4}</em>{t.hero.title5}
+    </h1>
+    <div class="hero-sub">
+      <span class="dot-av">●</span> {t.hero.sub} &nbsp;·&nbsp; {t.hero.subSep}
+    </div>
+    <div class="scroll-hint">{t.hero.scroll}</div>
+  </div>
+
+  <!-- COLUMNA DERECHA: Metadatos estáticos y detalles secundarios -->
+  <aside class="hero-right">
+    <div class="kanji-stack">{t.hero.kanjiStack}</div>
+    {t.hero.meta.map((metadato, indice) => (
+      <div class={`meta-row${indice === t.hero.meta.length - 1 ? " last" : ""}`}>
+        <span class="k">{metadato.k}</span>
+        <span class="v">{metadato.v}</span>
+      </div>
+    ))}
+  </aside>
+</section>

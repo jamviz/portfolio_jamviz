@@ -1,0 +1,38 @@
+---
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+
+<section id="about" class="sec-hd reveal">
+  <div class="tag">{t.about.tag}</div>
+  <h2 class="title">{t.about.titleA} <em>{t.about.titleEm}</em> <span class="jp">{t.about.titleJp}</span></h2>
+  <div class="idx">{t.about.idx}</div>
+</section>
+<section class="about reveal">
+  <!-- COLUMNA IZQUIERDA: Origen y enfoque -->
+  <div class="about-left">
+    <div>{t.about.origin}</div>
+    <div class="origin-city">{t.about.originCity}<span class="coord">{t.about.originCoord}</span></div>
+    <div>{t.about.focus}</div>
+    <div class="focus-kanji">{t.about.focusKanji}</div>
+  </div>
+  <!-- COLUMNA CENTRAL: Párrafos de la biografía -->
+  <div class="about-body">
+    {t.about.body.map((parrafo, indice) => (
+      <p class={indice === 0 ? "lead" : ""} set:html={parrafo} />
+    ))}
+  </div>
+  <!-- COLUMNA DERECHA: Estadísticas y métricas (ej. publicaciones, años, etc) -->
+  <div class="about-right">
+    {t.about.stats.map((estadistica) => (
+      <div class="stat">
+        <span class="n">{estadistica.n}</span>
+        <span class="l" set:html={estadistica.l} />
+      </div>
+    ))}
+  </div>
+</section>

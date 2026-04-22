@@ -1,0 +1,43 @@
+---
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+
+<section id="experience" class="sec-hd reveal">
+  <div class="tag">{t.exp.tag}</div>
+  <h2 class="title">{t.exp.titleA} <em>{t.exp.titleEm}</em> <span class="jp">{t.exp.titleJp}</span></h2>
+  <div class="idx">{t.exp.idx}</div>
+</section>
+<section class="exp reveal">
+  <!-- COLUMNA IZQUIERDA: Título de la sección de experiencia -->
+  <div class="exp-left">
+    {t.exp.leftA}<br />{t.exp.leftB}<br />
+    <span class="kj">{t.exp.leftKanji}</span>
+  </div>
+  <!-- COLUMNA CENTRAL: Lista de experiencia profesional (Iteración de items) -->
+  <div class="exp-list">
+    {t.exp.items.map((experienciaItem) => (
+      <div class="exp-item">
+        <div>
+          <div class="role">{experienciaItem.role} <em>{experienciaItem.roleEm}</em></div>
+          <div class="co">{experienciaItem.co}</div>
+          <div class="desc">{experienciaItem.desc}</div>
+        </div>
+        <div class="date"><span class="y">{experienciaItem.y}</span>{experienciaItem.d}</div>
+      </div>
+    ))}
+  </div>
+  <!-- COLUMNA DERECHA: Tarjetas extra (ej. Educación, cursos) -->
+  <div class="exp-right">
+    {t.exp.cards.map((tarjeta) => (
+      <div class="card">
+        <div class="h">{tarjeta.h}</div>
+        <div class="t">{tarjeta.t}<br /><span class="sub">{tarjeta.sub}</span></div>
+      </div>
+    ))}
+  </div>
+</section>

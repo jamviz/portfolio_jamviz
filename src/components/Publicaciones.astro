@@ -1,0 +1,31 @@
+---
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+
+<section id="pubs" class="sec-hd reveal">
+  <div class="tag">{t.pubs.tag}</div>
+  <h2 class="title">{t.pubs.titleA} <em>{t.pubs.titleEm}</em> <span class="jp">{t.pubs.titleJp}</span></h2>
+  <div class="idx">{t.pubs.idx}</div>
+</section>
+<section class="pubs reveal">
+  <div class="pubs-left">
+    {t.pubs.leftA}<br />{t.pubs.leftB}<br />
+    <span class="kj">{t.pubs.leftKanji}</span>
+  </div>
+  <div class="pubs-list">
+    {t.pubs.items.map((publicacion) => (
+      <div class="pub">
+        <div class="n">{publicacion.n}</div>
+        <div class="t">{publicacion.t}<span class="sub">{publicacion.sub}</span></div>
+        <div class="venue">{publicacion.venue}</div>
+        <div class="yr">{publicacion.yr} <span class="arr">→</span></div>
+      </div>
+    ))}
+  </div>
+  <div></div>
+</section>

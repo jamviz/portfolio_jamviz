@@ -1,0 +1,36 @@
+---
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+
+<section id="skills" class="sec-hd reveal">
+  <div class="tag">{t.skills.tag}</div>
+  <h2 class="title">{t.skills.titleA} <em>{t.skills.titleEm}</em> <span class="jp">{t.skills.titleJp}</span></h2>
+  <div class="idx">{t.skills.idx}</div>
+</section>
+<section class="skills reveal">
+  <div class="skills-side">
+    <div class="big">{t.skills.big}</div>
+    <div class="note">{t.skills.note}</div>
+  </div>
+  <div class="skills-grid">
+    {t.skills.cols.map((columna) => (
+      <div class="skill-col">
+        <div class="h">{columna.h}</div>
+        <div class="list">
+          {columna.items.map((habilidadItem) => (
+            <div class="item">
+              <span class="n">{habilidadItem.n}</span>
+              <span class="lv">{habilidadItem.lv}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div></div>
+</section>

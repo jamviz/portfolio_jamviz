@@ -1,0 +1,32 @@
+---
+import type { Locale } from "../i18n/content";
+import Topbar from "./Topbar.astro";
+import Hero from "./Hero.astro";
+import Marquee from "./Marquee.astro";
+import SobreMi from "./SobreMi.astro";
+import SeccionProyectos from "./SeccionProyectos.astro";
+import Experiencia from "./Experiencia.astro";
+import Publicaciones from "./Publicaciones.astro";
+import Habilidades from "./Habilidades.astro";
+import Notas from "./Notas.astro";
+import Contacto from "./Contacto.astro";
+import Footer from "./Footer.astro";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
+<div class="progress-bar" id="progress-bar"></div>
+<Topbar locale={locale} />
+<main class="container">
+  <Hero locale={locale} />
+  <Marquee locale={locale} />
+  <SobreMi locale={locale} />
+  <SeccionProyectos locale={locale} />
+  <Experiencia locale={locale} />
+  <Publicaciones locale={locale} />
+  <Habilidades locale={locale} />
+  <Notas locale={locale} />
+  <Contacto locale={locale} />
+</main>
+<Footer locale={locale} />

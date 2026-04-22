@@ -1,0 +1,33 @@
+---
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+
+<section id="contact" class="contact reveal">
+  <div class="col-tag">
+    <div class="tag">{t.contact.tag}</div>
+    <div class="kj">{t.contact.kanji}</div>
+  </div>
+  <div>
+    <h2 class="contact-big">
+      {t.contact.headlineA}<br />
+      {t.contact.headlineB} <em>{t.contact.headlineEm}</em><br />
+      {t.contact.headlineC}<br />
+      <a href="mailto:jamir02viza@gmail.com">{t.contact.cta}</a>
+    </h2>
+  </div>
+  <div class="contact-info">
+    {t.contact.rows.map((fila) => (
+      <div class="row">
+        <span class="k">{fila.k}</span>
+        <span class="v">
+          {fila.href ? <a href={fila.href}>{fila.v}</a> : <span class={fila.accent ? "vermillion" : ""}>{fila.v}</span>}
+        </span>
+      </div>
+    ))}
+  </div>
+</section>

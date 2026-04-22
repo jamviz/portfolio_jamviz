@@ -1,0 +1,22 @@
+---
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useContent(locale);
+---
+
+<footer>
+  <div>
+    <div class="brand">Jamir Balcona<span class="dot">.</span></div>
+    {t.footer.copy}
+  </div>
+  <div style="text-align:center;">
+    {t.footer.built} · <span style="color: var(--vermillion)">和紙</span>
+  </div>
+  <div class="right">
+    Tokyo <span data-tokyo-clock>00:00:00</span> JST<br />
+    <a href="https://github.com/jamviz" target="_blank" rel="noopener" style="text-underline-offset:3px; text-decoration:underline;">github.com/jamviz</a>
+  </div>
+</footer>

@@ -1,0 +1,36 @@
+---
+import "../styles/global.css";
+import type { Locale } from "../i18n/content";
+import { useContent } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useContent(locale);
+const initScript = `(function(){try{var s=localStorage.getItem('theme');var th=(s==='konel'||s==='washi')?s:'washi';document.documentElement.setAttribute('data-theme',th);}catch(e){document.documentElement.setAttribute('data-theme','washi');}})();`;
+---
+
+<!doctype html>
+<html lang={locale} data-theme="washi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Archivo:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline set:html={initScript} />
+  </head>
+  <body class="paper-noise">
+    <slot />
+    <script>
+      import "../scripts/portfolio.ts";
+    </script>
+  </body>
+</html>
